@@ -33,9 +33,6 @@ namespace ConsoleApp4
                 Console.ResetColor();
             }
 
-            // НОВАЯ ТЕСТОВАЯ СТРОКА ДЛЯ ПРОВЕРКИ GIT REVERT
-            Console.WriteLine("ЭТО ПЛОХОЙ КОММИТ");
-
             Console.WriteLine("\nНажмите любую клавишу...");
             Console.ReadKey();
         }
