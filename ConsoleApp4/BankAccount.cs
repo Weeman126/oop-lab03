@@ -6,7 +6,7 @@ namespace ConsoleApp4
     {
         public string Owner { get; set; }
         protected decimal _balance;
-        private string _pin = string.Empty; // Убрано предупреждение CS8618
+        private string _pin = string.Empty;
 
         public BankAccount(string owner, decimal balance, string pin)
         {
@@ -57,6 +57,15 @@ namespace ConsoleApp4
 
             double rate = (double)ratePercent / 100;
             return Balance * (decimal)Math.Pow(1 + rate, years);
+        }
+
+        // НОВЫЙ МЕТОД ДЛЯ ВЕТКИ feature/upgrade
+        public void TransferTo(BankAccount other, decimal amount)
+        {
+            if (amount <= 0) throw new ArgumentException("Сумма перевода должна быть больше нуля!");
+            this.Withdraw(amount);
+            other.Deposit(amount);
+            Console.WriteLine($"Переведено {amount} со счета {this.Owner} на счет {other.Owner}");
         }
     }
 }
